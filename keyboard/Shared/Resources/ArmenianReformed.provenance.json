@@ -1,0 +1,13 @@
+{
+  "source": "HySpell Armenian Spellchecker — Reformed Orthography lemma dictionary",
+  "author": "Haro Mherian / hyspell.com",
+  "revision": "8c730fab8e88beab32509b9eb0307c5c49874d43",
+  "dictionary_url": "https://raw.githubusercontent.com/seroujo/HySpell3.0_Source/8c730fab8e88beab32509b9eb0307c5c49874d43/HySpell/Dictionaries/Dictr/hy-r.dic",
+  "dictionary_sha256": "cb405cd0a5859b14c75ca493309d1c8d376c3b63dfae09505185ec0998e339a2",
+  "license_url": "https://raw.githubusercontent.com/seroujo/HySpell3.0_Source/8c730fab8e88beab32509b9eb0307c5c49874d43/HySpell/Dictionaries/license.txt",
+  "license": "Author's MIT license; preserve the author's memo and notice",
+  "transformation": "Strip Hunspell affix flags, lowercase, keep Armenian-only lemmas of at most 48 characters, deduplicate, index folded Roman keys, encode Armenian letters in one byte, front-code keys in blocks of 32.",
+  "word_count": 161559,
+  "bundle_bytes": 2617833,
+  "limitations": "A lemma list, not a frequency corpus or a full inflectional spellchecker. No Hunspell executable or code is bundled."
+}

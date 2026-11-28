@@ -1,0 +1,767 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01D13366BCE1B7E76DF8299C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8DD017728A2DE5EF4F896B3D /* PrivacyInfo.xcprivacy */; };
+		01D8473F148C684C9D911D56 /* AppIcon40x40@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 93D419BA2392DA44CA58D5B5 /* AppIcon40x40@3x.png */; };
+		0D52FB3EA01164B9152929D4 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68764ECD6B8A2DF757ADC0D1 /* KeyboardViewController.swift */; };
+		0EC5263FD3E96CD2C1555CF2 /* AppIcon29x29@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 7B9B2984918E4082839AA66B /* AppIcon29x29@3x.png */; };
+		0F4B82197665349C88423C81 /* ArmenianReformed.lexicon in Resources */ = {isa = PBXBuildFile; fileRef = E2137E309343E89661CE49DF /* ArmenianReformed.lexicon */; };
+		138B24B8F90DB30D86A91E8F /* TransliterationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11D327428B0F6C221FBAD267 /* TransliterationEngine.swift */; };
+		1B644E20749D9BEFA09BAF5D /* KeyboardModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99B8E225CCE2D90B66E610C0 /* KeyboardModelTests.swift */; };
+		1F59D7E824E7BBB5B1CD7DB5 /* KeyboardEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E177506DE9BF5284061A243 /* KeyboardEngine.swift */; };
+		206810A3FC3ECEAC979A879B /* AppIcon40x40@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 341F64BCB251FCEFE8DA569B /* AppIcon40x40@2x.png */; };
+		25E1769F1E95BDC8212569C6 /* NairiUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77626F1B877B051073A0A511 /* NairiUITests.swift */; };
+		3424F656AFC8D360A45DDD3D /* AppIcon60x60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 53E6574BCE370BDBCEFC4858 /* AppIcon60x60@3x.png */; };
+		3930C6E3C8B9524BFAB36BB8 /* AppIcon29x29@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 6A3A8C091A3AB8DC853612AB /* AppIcon29x29@2x.png */; };
+		3C66EDE167B810911AD175A1 /* AppIcon83.5x83.5@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FEE99DFC43279395A2D4584F /* AppIcon83.5x83.5@2x.png */; };
+		3F5D4215B5C1DDB174F53D5D /* AppIcon20x20@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E6AD0F790227EBD00DAEF440 /* AppIcon20x20@2x.png */; };
+		4F27912596FA34F13C62EE7E /* KeyboardEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E177506DE9BF5284061A243 /* KeyboardEngine.swift */; };
+		52C7DFBA0DBBB11851F19C13 /* ArmenianReformed.provenance.json in Resources */ = {isa = PBXBuildFile; fileRef = 5DD7363C3C760C51BC8A7DA2 /* ArmenianReformed.provenance.json */; };
+		53C2A6409C88F6B4F7FB16E2 /* KeyboardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D0B590821BE93F5F515F6C8 /* KeyboardModel.swift */; };
+		54B9EA9DA611DF43253C5D9A /* ArmenianReformed.provenance.json in Resources */ = {isa = PBXBuildFile; fileRef = 5DD7363C3C760C51BC8A7DA2 /* ArmenianReformed.provenance.json */; };
+		55881246CD17B37E80C26F98 /* AppIcon29x29.png in Resources */ = {isa = PBXBuildFile; fileRef = 6BC3548C4461F0E8AA7728F6 /* AppIcon29x29.png */; };
+		5F33C1D8A4DDE5DE49A9E8E0 /* TransliterationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11D327428B0F6C221FBAD267 /* TransliterationEngine.swift */; };
+		5F550D61462D88C918D484C1 /* AppIcon76x76@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 03F2B5C0DD8D1A460B2AF547 /* AppIcon76x76@2x.png */; };
+		6110BAAF3F8DBF3FB2DED289 /* KeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D95A0A95EDC2807F0ACE2F89 /* KeyboardView.swift */; };
+		68FF3A888FA705CDEDC22B97 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 6450B53874365AA3C41C9904 /* PrivacyInfo.xcprivacy */; };
+		71E5335409409D37D07B49D8 /* AppIcon20x20@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 87E55A580562F3155BAF0CC1 /* AppIcon20x20@3x.png */; };
+		7E336B3B835561F514E7D5A0 /* HySpell-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A6F4CF200BC1FCA2A2ADA04B /* HySpell-LICENSE.txt */; };
+		862445C6644DEBC1787382DC /* AppIcon76x76.png in Resources */ = {isa = PBXBuildFile; fileRef = F61E5AA912D88EB32B3DBEF4 /* AppIcon76x76.png */; };
+		940AAD8122CC3CCC9926848B /* NairiKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 84C2452854A76C48D35E3DF5 /* NairiKeyboard.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		9B22FF207867E11336A8BB7E /* ArmenianReformed.lexicon in Resources */ = {isa = PBXBuildFile; fileRef = E2137E309343E89661CE49DF /* ArmenianReformed.lexicon */; };
+		A0F484D6E287A0C6D4EE3696 /* KeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D95A0A95EDC2807F0ACE2F89 /* KeyboardView.swift */; };
+		A6680FBDE20C43BD64345362 /* AppIcon60x60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 43FB797BA63DCE4419FA6985 /* AppIcon60x60@2x.png */; };
+		C11067108F073F5D8D16422B /* KeyboardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D0B590821BE93F5F515F6C8 /* KeyboardModel.swift */; };
+		E02C4F1344E8C735255A3726 /* NairiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9EC2FB22766B69665D456E /* NairiApp.swift */; };
+		E31C8A108146308223F60B52 /* HySpell-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A6F4CF200BC1FCA2A2ADA04B /* HySpell-LICENSE.txt */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6E4B960C23B549170B68BB5B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B2A2EED8A2CD37A3F316F04A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BC6EC3C752253C50345B04AC;
+			remoteInfo = Nairi;
+		};
+		AA84AF845AF2D7B53CFBE1A3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B2A2EED8A2CD37A3F316F04A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0C76C255AB26A6E501279E6B;
+			remoteInfo = NairiKeyboard;
+		};
+		AC6DE81778395ADC6F7CBE00 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B2A2EED8A2CD37A3F316F04A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BC6EC3C752253C50345B04AC;
+			remoteInfo = Nairi;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7294D4D50D8A51BAABBA75A4 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				940AAD8122CC3CCC9926848B /* NairiKeyboard.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		03F2B5C0DD8D1A460B2AF547 /* AppIcon76x76@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon76x76@2x.png"; sourceTree = "<group>"; };
+		11D327428B0F6C221FBAD267 /* TransliterationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransliterationEngine.swift; sourceTree = "<group>"; };
+		1636C16F96C7D3AF5DB4931D /* Nairi.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Nairi.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1D0B590821BE93F5F515F6C8 /* KeyboardModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardModel.swift; sourceTree = "<group>"; };
+		341F64BCB251FCEFE8DA569B /* AppIcon40x40@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon40x40@2x.png"; sourceTree = "<group>"; };
+		43FB797BA63DCE4419FA6985 /* AppIcon60x60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon60x60@2x.png"; sourceTree = "<group>"; };
+		53E6574BCE370BDBCEFC4858 /* AppIcon60x60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon60x60@3x.png"; sourceTree = "<group>"; };
+		5DD7363C3C760C51BC8A7DA2 /* ArmenianReformed.provenance.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ArmenianReformed.provenance.json; sourceTree = "<group>"; };
+		6450B53874365AA3C41C9904 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		68764ECD6B8A2DF757ADC0D1 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
+		6A3A8C091A3AB8DC853612AB /* AppIcon29x29@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon29x29@2x.png"; sourceTree = "<group>"; };
+		6BC3548C4461F0E8AA7728F6 /* AppIcon29x29.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AppIcon29x29.png; sourceTree = "<group>"; };
+		77626F1B877B051073A0A511 /* NairiUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NairiUITests.swift; sourceTree = "<group>"; };
+		7B9B2984918E4082839AA66B /* AppIcon29x29@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon29x29@3x.png"; sourceTree = "<group>"; };
+		84C2452854A76C48D35E3DF5 /* NairiKeyboard.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = NairiKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		87E55A580562F3155BAF0CC1 /* AppIcon20x20@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon20x20@3x.png"; sourceTree = "<group>"; };
+		8DD017728A2DE5EF4F896B3D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		93D419BA2392DA44CA58D5B5 /* AppIcon40x40@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon40x40@3x.png"; sourceTree = "<group>"; };
+		99B8E225CCE2D90B66E610C0 /* KeyboardModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardModelTests.swift; sourceTree = "<group>"; };
+		9E177506DE9BF5284061A243 /* KeyboardEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardEngine.swift; sourceTree = "<group>"; };
+		A6F4CF200BC1FCA2A2ADA04B /* HySpell-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "HySpell-LICENSE.txt"; sourceTree = "<group>"; };
+		C95EB5CD8D4D60A842980EEC /* NairiModelTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = NairiModelTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D83031DDEAABC182BF6C9498 /* NairiUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = NairiUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D95A0A95EDC2807F0ACE2F89 /* KeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardView.swift; sourceTree = "<group>"; };
+		DD9EC2FB22766B69665D456E /* NairiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NairiApp.swift; sourceTree = "<group>"; };
+		E2137E309343E89661CE49DF /* ArmenianReformed.lexicon */ = {isa = PBXFileReference; path = ArmenianReformed.lexicon; sourceTree = "<group>"; };
+		E6AD0F790227EBD00DAEF440 /* AppIcon20x20@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon20x20@2x.png"; sourceTree = "<group>"; };
+		F61E5AA912D88EB32B3DBEF4 /* AppIcon76x76.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AppIcon76x76.png; sourceTree = "<group>"; };
+		FEE99DFC43279395A2D4584F /* AppIcon83.5x83.5@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon83.5x83.5@2x.png"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0996FD21F8F4F606700F1994 /* KeyboardExtension */ = {
+			isa = PBXGroup;
+			children = (
+				68764ECD6B8A2DF757ADC0D1 /* KeyboardViewController.swift */,
+				6450B53874365AA3C41C9904 /* PrivacyInfo.xcprivacy */,
+			);
+			path = KeyboardExtension;
+			sourceTree = "<group>";
+		};
+		0FE237FCDC41887F478914E9 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				DD9EC2FB22766B69665D456E /* NairiApp.swift */,
+				8DD017728A2DE5EF4F896B3D /* PrivacyInfo.xcprivacy */,
+				4DBE7F10DF68324DAA1C5984 /* Resources */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		1A88BC2FD5302841E4FB71FF /* ModelTests */ = {
+			isa = PBXGroup;
+			children = (
+				99B8E225CCE2D90B66E610C0 /* KeyboardModelTests.swift */,
+			);
+			path = ModelTests;
+			sourceTree = "<group>";
+		};
+		4738AA42AC5CC5E6E157B211 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				9E177506DE9BF5284061A243 /* KeyboardEngine.swift */,
+				1D0B590821BE93F5F515F6C8 /* KeyboardModel.swift */,
+				D95A0A95EDC2807F0ACE2F89 /* KeyboardView.swift */,
+				11D327428B0F6C221FBAD267 /* TransliterationEngine.swift */,
+				BBCC53E87ACB5E1B625BBD31 /* Resources */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		4DBE7F10DF68324DAA1C5984 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E6AD0F790227EBD00DAEF440 /* AppIcon20x20@2x.png */,
+				87E55A580562F3155BAF0CC1 /* AppIcon20x20@3x.png */,
+				6BC3548C4461F0E8AA7728F6 /* AppIcon29x29.png */,
+				6A3A8C091A3AB8DC853612AB /* AppIcon29x29@2x.png */,
+				7B9B2984918E4082839AA66B /* AppIcon29x29@3x.png */,
+				341F64BCB251FCEFE8DA569B /* AppIcon40x40@2x.png */,
+				93D419BA2392DA44CA58D5B5 /* AppIcon40x40@3x.png */,
+				43FB797BA63DCE4419FA6985 /* AppIcon60x60@2x.png */,
+				53E6574BCE370BDBCEFC4858 /* AppIcon60x60@3x.png */,
+				F61E5AA912D88EB32B3DBEF4 /* AppIcon76x76.png */,
+				03F2B5C0DD8D1A460B2AF547 /* AppIcon76x76@2x.png */,
+				FEE99DFC43279395A2D4584F /* AppIcon83.5x83.5@2x.png */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		5C0EB38B6DCD457987841B12 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1636C16F96C7D3AF5DB4931D /* Nairi.app */,
+				84C2452854A76C48D35E3DF5 /* NairiKeyboard.appex */,
+				C95EB5CD8D4D60A842980EEC /* NairiModelTests.xctest */,
+				D83031DDEAABC182BF6C9498 /* NairiUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BBCC53E87ACB5E1B625BBD31 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E2137E309343E89661CE49DF /* ArmenianReformed.lexicon */,
+				5DD7363C3C760C51BC8A7DA2 /* ArmenianReformed.provenance.json */,
+				A6F4CF200BC1FCA2A2ADA04B /* HySpell-LICENSE.txt */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		DD8D1AE1D69BA9CA8334CE43 = {
+			isa = PBXGroup;
+			children = (
+				0FE237FCDC41887F478914E9 /* App */,
+				0996FD21F8F4F606700F1994 /* KeyboardExtension */,
+				1A88BC2FD5302841E4FB71FF /* ModelTests */,
+				4738AA42AC5CC5E6E157B211 /* Shared */,
+				F1CF0E74BB4F69DE75D65027 /* UITests */,
+				5C0EB38B6DCD457987841B12 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F1CF0E74BB4F69DE75D65027 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				77626F1B877B051073A0A511 /* NairiUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0C76C255AB26A6E501279E6B /* NairiKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 86BBC4762A770874E4F0F622 /* Build configuration list for PBXNativeTarget "NairiKeyboard" */;
+			buildPhases = (
+				01A6C5BED5B9230B8B45997C /* Sources */,
+				2B5A5EEFF89AD1C82ABC8F4B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NairiKeyboard;
+			packageProductDependencies = (
+			);
+			productName = NairiKeyboard;
+			productReference = 84C2452854A76C48D35E3DF5 /* NairiKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		606FE34BD2433B0170811C21 /* NairiModelTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2495B279ED10E0A9AB329F80 /* Build configuration list for PBXNativeTarget "NairiModelTests" */;
+			buildPhases = (
+				4A5A84A65E1E9EB2E4D2B87F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E2F373051B15AB8644823F6F /* PBXTargetDependency */,
+			);
+			name = NairiModelTests;
+			packageProductDependencies = (
+			);
+			productName = NairiModelTests;
+			productReference = C95EB5CD8D4D60A842980EEC /* NairiModelTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		9CAC9944D666DD4F7706E052 /* NairiUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 42AE40A4366BEABEBB3332B1 /* Build configuration list for PBXNativeTarget "NairiUITests" */;
+			buildPhases = (
+				F3F77C7AC6CF686CE0FDC6C0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				98F60920E6A8F2203ED29D96 /* PBXTargetDependency */,
+			);
+			name = NairiUITests;
+			packageProductDependencies = (
+			);
+			productName = NairiUITests;
+			productReference = D83031DDEAABC182BF6C9498 /* NairiUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		BC6EC3C752253C50345B04AC /* Nairi */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 08F68856C44C97F07355C3BE /* Build configuration list for PBXNativeTarget "Nairi" */;
+			buildPhases = (
+				AF55FFB830FA6EF2E1E6B5B4 /* Sources */,
+				07AE6A14E210156B2CDDD12F /* Resources */,
+				7294D4D50D8A51BAABBA75A4 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3B41AB147246463C4D4DFF8F /* PBXTargetDependency */,
+			);
+			name = Nairi;
+			packageProductDependencies = (
+			);
+			productName = Nairi;
+			productReference = 1636C16F96C7D3AF5DB4931D /* Nairi.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B2A2EED8A2CD37A3F316F04A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					0C76C255AB26A6E501279E6B = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					606FE34BD2433B0170811C21 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					9CAC9944D666DD4F7706E052 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = BC6EC3C752253C50345B04AC;
+					};
+					BC6EC3C752253C50345B04AC = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D3AECC217F64D1D66953B4F4 /* Build configuration list for PBXProject "Nairi" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DD8D1AE1D69BA9CA8334CE43;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5C0EB38B6DCD457987841B12 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BC6EC3C752253C50345B04AC /* Nairi */,
+				0C76C255AB26A6E501279E6B /* NairiKeyboard */,
+				606FE34BD2433B0170811C21 /* NairiModelTests */,
+				9CAC9944D666DD4F7706E052 /* NairiUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		07AE6A14E210156B2CDDD12F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3F5D4215B5C1DDB174F53D5D /* AppIcon20x20@2x.png in Resources */,
+				71E5335409409D37D07B49D8 /* AppIcon20x20@3x.png in Resources */,
+				55881246CD17B37E80C26F98 /* AppIcon29x29.png in Resources */,
+				3930C6E3C8B9524BFAB36BB8 /* AppIcon29x29@2x.png in Resources */,
+				0EC5263FD3E96CD2C1555CF2 /* AppIcon29x29@3x.png in Resources */,
+				206810A3FC3ECEAC979A879B /* AppIcon40x40@2x.png in Resources */,
+				01D8473F148C684C9D911D56 /* AppIcon40x40@3x.png in Resources */,
+				A6680FBDE20C43BD64345362 /* AppIcon60x60@2x.png in Resources */,
+				3424F656AFC8D360A45DDD3D /* AppIcon60x60@3x.png in Resources */,
+				862445C6644DEBC1787382DC /* AppIcon76x76.png in Resources */,
+				5F550D61462D88C918D484C1 /* AppIcon76x76@2x.png in Resources */,
+				3C66EDE167B810911AD175A1 /* AppIcon83.5x83.5@2x.png in Resources */,
+				0F4B82197665349C88423C81 /* ArmenianReformed.lexicon in Resources */,
+				52C7DFBA0DBBB11851F19C13 /* ArmenianReformed.provenance.json in Resources */,
+				E31C8A108146308223F60B52 /* HySpell-LICENSE.txt in Resources */,
+				01D13366BCE1B7E76DF8299C /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2B5A5EEFF89AD1C82ABC8F4B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B22FF207867E11336A8BB7E /* ArmenianReformed.lexicon in Resources */,
+				54B9EA9DA611DF43253C5D9A /* ArmenianReformed.provenance.json in Resources */,
+				7E336B3B835561F514E7D5A0 /* HySpell-LICENSE.txt in Resources */,
+				68FF3A888FA705CDEDC22B97 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		01A6C5BED5B9230B8B45997C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4F27912596FA34F13C62EE7E /* KeyboardEngine.swift in Sources */,
+				53C2A6409C88F6B4F7FB16E2 /* KeyboardModel.swift in Sources */,
+				A0F484D6E287A0C6D4EE3696 /* KeyboardView.swift in Sources */,
+				0D52FB3EA01164B9152929D4 /* KeyboardViewController.swift in Sources */,
+				138B24B8F90DB30D86A91E8F /* TransliterationEngine.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4A5A84A65E1E9EB2E4D2B87F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B644E20749D9BEFA09BAF5D /* KeyboardModelTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AF55FFB830FA6EF2E1E6B5B4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F59D7E824E7BBB5B1CD7DB5 /* KeyboardEngine.swift in Sources */,
+				C11067108F073F5D8D16422B /* KeyboardModel.swift in Sources */,
+				6110BAAF3F8DBF3FB2DED289 /* KeyboardView.swift in Sources */,
+				E02C4F1344E8C735255A3726 /* NairiApp.swift in Sources */,
+				5F33C1D8A4DDE5DE49A9E8E0 /* TransliterationEngine.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F3F77C7AC6CF686CE0FDC6C0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				25E1769F1E95BDC8212569C6 /* NairiUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3B41AB147246463C4D4DFF8F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0C76C255AB26A6E501279E6B /* NairiKeyboard */;
+			targetProxy = AA84AF845AF2D7B53CFBE1A3 /* PBXContainerItemProxy */;
+		};
+		98F60920E6A8F2203ED29D96 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BC6EC3C752253C50345B04AC /* Nairi */;
+			targetProxy = 6E4B960C23B549170B68BB5B /* PBXContainerItemProxy */;
+		};
+		E2F373051B15AB8644823F6F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BC6EC3C752253C50345B04AC /* Nairi */;
+			targetProxy = AC6DE81778395ADC6F7CBE00 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1B6C96D9DE163C599F1A0480 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.areg.nairi.modeltests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Nairi.app/Nairi";
+			};
+			name = Release;
+		};
+		1B81A2DF4709FD57D0124D29 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.areg.nairi;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		215673150BF91EBBEAE7CB81 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.areg.nairi;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4E864D0903610A1557D836AA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		62A29D8BEAA7CD8278D825CD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7BC78D9C34146F6027E44FDA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.areg.nairi.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Nairi;
+			};
+			name = Release;
+		};
+		A0491D9E1C16896673B75720 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.areg.nairi.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Nairi;
+			};
+			name = Debug;
+		};
+		B4431379042E5A666C24D4B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.areg.nairi.modeltests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Nairi.app/Nairi";
+			};
+			name = Debug;
+		};
+		E3E4DCC93D789995B07E4D0D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = KeyboardExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.areg.nairi.keyboard;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E82394C6969EE48D2D5DF6E7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = KeyboardExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.areg.nairi.keyboard;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		08F68856C44C97F07355C3BE /* Build configuration list for PBXNativeTarget "Nairi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				215673150BF91EBBEAE7CB81 /* Debug */,
+				1B81A2DF4709FD57D0124D29 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2495B279ED10E0A9AB329F80 /* Build configuration list for PBXNativeTarget "NairiModelTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B4431379042E5A666C24D4B2 /* Debug */,
+				1B6C96D9DE163C599F1A0480 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		42AE40A4366BEABEBB3332B1 /* Build configuration list for PBXNativeTarget "NairiUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A0491D9E1C16896673B75720 /* Debug */,
+				7BC78D9C34146F6027E44FDA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		86BBC4762A770874E4F0F622 /* Build configuration list for PBXNativeTarget "NairiKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E3E4DCC93D789995B07E4D0D /* Debug */,
+				E82394C6969EE48D2D5DF6E7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D3AECC217F64D1D66953B4F4 /* Build configuration list for PBXProject "Nairi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4E864D0903610A1557D836AA /* Debug */,
+				62A29D8BEAA7CD8278D825CD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B2A2EED8A2CD37A3F316F04A /* Project object */;
+}

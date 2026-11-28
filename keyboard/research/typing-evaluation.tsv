@@ -1,0 +1,49 @@
+id	category	latin_input	expected_candidate	also_valid_or_literal	check	notes
+01	greeting	barev	բարև		candidate_contains	Modern Eastern spelling; see product-research.md orthography notes.
+02	case	Barev	Բարև		candidate_contains	Preserve initial capital; do not require automatic acceptance.
+03	case	BAREV	ԲԱՐԵՎ		candidate_contains	All caps expands և to ԵՎ.
+04	greeting	barev dzez	բարև ձեզ		compose_phrase	Select expected candidate for each word, then preserve one intervening space.
+05	greeting	bari luys	բարի լույս		compose_phrase	Everyday greeting; candidates evaluated word by word.
+06	greeting	bari ereko	բարի երեկո		compose_phrase	Everyday greeting; candidates evaluated word by word.
+07	greeting	bari gisher	բարի գիշեր		compose_phrase	Everyday greeting; candidates evaluated word by word.
+08	thanks	shnorhakalutyun	շնորհակալություն		candidate_contains	Reformed Eastern spelling; not traditional շնորհակալութիւն.
+09	variant	shnorhakalutiun	շնորհակալություն		candidate_contains	Proposed informal Latin variant; candidate support, not a universal transliteration rule.
+10	letter_escape	shnorhakalut'yun	շնորհակալություն		candidate_contains	Explicit aspirated t' spelling; retain apostrophe as part of input composition.
+11	thanks	shat shnorhakalutyun	շատ շնորհակալություն		compose_phrase	Select each word; do not duplicate either word on Space.
+12	thanks	shnorhakal em	շնորհակալ եմ		compose_phrase	Short natural alternative to the long noun.
+13	politeness	khndrum em	խնդրում եմ		compose_phrase	Everyday request; kh and u multi-character mappings.
+14	question	inchpes es	ինչպես ես		compose_phrase	No automatic question-mark insertion is required.
+15	question	inch ka	ինչ կա		compose_phrase	Short conversational question; no forced punctuation.
+16	question	vortegh es	որտեղ ես		compose_phrase	vo at start and gh in the same word.
+17	question	inch e	ինչ է	ինչ ե	compose_phrase	Context favors է; retain literal conversion as an explicit option.
+18	question	inchu	ինչու		candidate_contains	Common question word, without forcing Armenian question-mark position.
+19	question	erb	երբ		candidate_contains	Word-initial e must remain ե here.
+20	context	lav e	լավ է	լավ ե	compose_phrase	Do not globally change every e to է; this phrase favors the copula.
+21	context	che	չէ	չե	candidate_contains	Offer valid word spelling while retaining literal conversion.
+22	context	mi or	մի օր	մի որ	compose_phrase	Time sense favors օր; or alone is ambiguous.
+23	variant	ynker	ընկեր	յնկեր	candidate_contains	Informal y-for-schwa convention; proposed candidate support, not a fixed y rule.
+24	context	vorovhetev	որովհետև		candidate_contains	Several ambiguities in one frequent word; no silent rewriting required.
+25	ambiguous	e	է	ե|ը	candidate_contains	Isolated e has several plausible intentions; show choices and preserve literal input.
+26	ambiguous	es	ես	էս	candidate_contains	ես is standard; էս is colloquial and may be offered separately. Never force one from context-free input.
+27	ambiguous	or	օր	որ	candidate_contains	Both are real words; expected candidate presence does not prescribe the default.
+28	name	Ani	Անի	Ani	candidate_contains	Also retain the original Latin spelling through Keep Latin.
+29	name	Aram	Արամ	Aram	candidate_contains	Proper-name capitalization plus original Latin escape.
+30	name	Hayk	Հայկ	Hayk	candidate_contains	Do not globally turn every final k into ք.
+31	name	Hovhannes	Հովհաննես	Hovhannes	candidate_contains	Preserve doubled ն; retain Latin option.
+32	place	Yerevan	Երևան	Yerevan	candidate_contains	Capitalization, initial Ye and medial և in modern Eastern spelling.
+33	letter_escape	e'	է		literal_mapping	Nairi explicit letter-escape convention, not a claim of a universal romanization standard.
+34	letter_escape	o'r	օր		literal_mapping	Explicit o' escape must survive raw composition and resolve to օ.
+35	letter_escape	t'e	թե		literal_mapping	Explicit t' escape resolves to թ before ե.
+36	letter_escape	p'oqr	փոքր		literal_mapping	Explicit p' escape resolves to փ.
+37	letter_escape	k'ez	քեզ		literal_mapping	Explicit k' escape resolves to ք.
+38	shortcut_safety	mutq	մուտք		candidate_contains	ut inside this word must not expand automatically to ություն.
+39	shortcut_safety	shakar	շաքար	շակար	candidate_contains	ak inside this word must not expand automatically to ական; dictionary can suggest ք.
+40	consonant	girq	գիրք		candidate_contains	Common explicit q spelling for ք.
+41	keep_latin	areg@example.com	areg@example.com		keep_latin_exact	Keep Latin must preserve the complete email token exactly, including @ and dots.
+42	keep_latin	https://example.com/a?x=1	https://example.com/a?x=1		keep_latin_exact	No Armenian punctuation or letter substitution inside a preserved URL.
+43	keep_latin	12 Mashtots Ave, Yerevan	12 Mashtots Ave, Yerevan		keep_latin_exact	Preserve address components by selecting Keep Latin for each Latin token.
+44	mixed_script	barev, meeting at 18:30	բարև, meeting at 18:30		mixed_preserve	Select Armenian greeting; choose Keep Latin for meeting and at; preserve punctuation and digits.
+45	keep_latin	SwiftUI	SwiftUI		keep_latin_exact	Preserve internal capitals of an English technology/name token.
+46	keep_latin	foo_bar(42)	foo_bar(42)		keep_latin_exact	Literal identifiers, underscore, parentheses and numbers must remain exact.
+47	punctuation	barev :)	բարև :)		compose_phrase	Select greeting; preserve explicit emoticon and one space.
+48	unknown_name	Xzavrik	Xzavrik		keep_latin_exact	Synthetic unknown name; user-selected literal fallback must never depend on dictionary membership.

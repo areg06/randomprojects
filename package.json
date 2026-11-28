@@ -1,0 +1,11 @@
+{
+  "name": "random-projects",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A collection of small projects with a GitHub Pages project chooser.",
+  "scripts": {
+    "build": "npm --prefix blot run build && node scripts/build-site.mjs",
+    "test": "npm --prefix blot test",
+    "preview": "python3 -m http.server 5180 --bind 127.0.0.1 --directory _site"
+  }
+}
