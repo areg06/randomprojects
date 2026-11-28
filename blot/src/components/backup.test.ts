@@ -76,3 +76,23 @@ describe('portable progress backups', () => {
     expect(JSON.stringify(backup)).toBe(snapshot);
   });
 });
+
+describe('tutorial backup compatibility', () => {
+  it('still accepts old version-one backups with no tutorial state', () => {
+    const oldBackup = { format: BACKUP_FORMAT, version: 1, exportedAt: at, progress: learnedProgress(), game: null };
+    expect(parseBackup(JSON.parse(JSON.stringify(oldBackup))).progress).not.toHaveProperty('walkthrough');
+  });
+  it('backs up the tutorial and practice match as independent games', () => {
+    const progress = learnedProgress();
+    progress.walkthrough = { version: 1, game: { ...createGame(31), advancedOnly: false }, completed: false };
+    const backup = createBackup(progress, createGame(42, 101), at);
+    const restored = parseBackup(JSON.parse(JSON.stringify(backup)));
+    expect(restored.progress.walkthrough?.game.seed).toBe(31);
+    expect(restored.game?.seed).toBe(42);
+    expect(restored.progress.lessons.l01.completed).toBe(true);
+  });
+  it('rejects a damaged embedded tutorial before replacing any progress', () => {
+    const backup = createBackup(learnedProgress(), null, at);
+    expect(() => parseBackup({ ...backup, progress: { ...backup.progress, walkthrough: { version: 1, game: null, completed: true } } })).toThrow();
+  });
+});

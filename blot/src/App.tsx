@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Award, BookOpen, Brain, Check, CheckCircle2, ChevronRight, Clock3, Compass, Crown, Flag, Heart, Layers3, Lightbulb, Menu, Play, Settings2, ShieldCheck, Sparkles, Spade, Target, Trophy, Users, X } from 'lucide-react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { ArrowRight, ArrowUpRight, Award, BookOpen, Brain, Check, CheckCircle2, ChevronRight, Clock3, Compass, Crown, Flag, Heart, Layers3, Lightbulb, Menu, Map as MapIcon, List, Play, Settings2, ShieldCheck, Sparkles, Spade, Target, Trophy, Users, X } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { CHAPTERS, LESSONS } from './content/curriculum';
 import { PUZZLES } from './content/puzzles';
@@ -8,13 +8,18 @@ import type { Progress, UpdateProgress } from './store';
 import { TablePreview } from './components/TablePreview';
 import { CardView } from './components/Card';
 import { Exercise } from './components/Exercise';
-import { LessonPage } from './components/Learn';
-import { PracticePage } from './components/Practice';
 import { ProgressPage, RulesPage } from './components/InfoPages';
 import { ProgressBackup } from './components/ProgressBackup';
 import { makeCard } from './game/engine';
+import { LearningMap } from './components/LearningMap';
+import './teaching.css';
+const LessonPage = lazy(() => import('./components/Learn').then(module => ({ default: module.LessonPage })));
+const PracticePage = lazy(() => import('./components/Practice').then(module => ({ default: module.PracticePage })));
+const VisualGuide = lazy(() => import('./components/VisualGuide').then(module => ({ default: module.VisualGuide })));
+const GuidedHand = lazy(() => import('./components/GuidedHand').then(module => ({ default: module.GuidedHand })));
 const NAV: { path: string; label: string; icon: LucideIcon }[] = [
   { path: 'learn', label: 'Ուսուցման ուղի', icon: Compass },
+  { path: 'guide', label: 'Տեսողական ուղեցույց', icon: MapIcon },
   { path: 'table', label: 'Խաղասեղան', icon: Spade },
   { path: 'challenges', label: 'Մարտահրավերներ', icon: Target },
   { path: 'progress', label: 'Իմ առաջընթացը', icon: Award },
@@ -35,7 +40,7 @@ export default function App() {
   const [settings, setSettings] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const settingsRef = useRef<HTMLDialogElement>(null);
-  const active = route.startsWith('lesson/') ? 'learn' : route;
+  const active = route === 'walkthrough' ? 'guide' : route.startsWith('lesson/') ? 'learn' : route;
   const completed = LESSONS.filter(l => progress.lessons[l.id]?.completed).length;
   const currentNav = NAV.find(n => n.path === active) ?? NAV[0];
   const go = (path: string) => { navigate(path); setMobileMenu(false); };
@@ -56,7 +61,7 @@ export default function App() {
     </aside>
     <div className="main-shell" inert={mobileMenu && smallScreen ? true : undefined}><header className="topbar"><div className="topbar-left"><button className="icon-button mobile-menu-button" aria-label="Բացել մենյուն" onClick={() => setMobileMenu(true)}><Menu size={21}/></button><span className="breadcrumb">Քո դպրոցը <ChevronRight size={13}/> <strong>{currentNav.label}</strong></span></div><div className="topbar-right"><span className="language-pill"><span className="armenian-flag"><i/><i/><i/></span>Հայերեն</span><button className="icon-button help-button" aria-label="Կանոններ և օգնություն" onClick={() => go('rules')}><BookOpen size={18}/></button><span className="topbar-divider"/><button className="profile-button" aria-label="Կարգավորումներ" onClick={() => setSettings(true)}>Ա</button></div></header>
       <main id="main-content" tabIndex={-1} className="main-content">{storageFailed && <div className="notice warning" role="status">Առաջընթացը հնարավոր չէ պահել այս բրաուզերում։ Կարող ես սովորել, քանի դեռ էջը բաց է։</div>}
-      {route === 'learn' ? <Home progress={progress} navigate={go}/> : route.startsWith('lesson/') ? <LessonPage key={route} id={route.slice(7)} progress={progress} update={update} navigate={go}/> : route === 'table' ? <PracticePage progress={progress} update={update} navigate={go}/> : route === 'challenges' ? <Challenges progress={progress} update={update}/> : route === 'progress' ? <ProgressPage progress={progress} navigate={go}/> : route === 'rules' ? <RulesPage/> : <div className="panel empty-state"><Compass size={40}/><h1>Վերադառնանք քո ճանապարհին։</h1><button className="button primary" onClick={() => go('learn')}>Ուսուցման ուղի <ArrowRight size={17}/></button></div>}
+      <Suspense fallback={<div className="route-loading" role="status"><Sparkles size={22}/><p>Մի պահ. բացում ենք հաջորդ քայլը…</p></div>}>{route === 'learn' ? <Home progress={progress} navigate={go}/> : route.startsWith('lesson/') ? <LessonPage key={route} id={route.slice(7)} progress={progress} update={update} navigate={go}/> : route === 'guide' ? <VisualGuide navigate={go}/> : route === 'walkthrough' ? <GuidedHand progress={progress} update={update} navigate={go}/> : route === 'table' ? <PracticePage progress={progress} update={update} navigate={go}/> : route === 'challenges' ? <Challenges progress={progress} update={update}/> : route === 'progress' ? <ProgressPage progress={progress} navigate={go}/> : route === 'rules' ? <RulesPage/> : <div className="panel empty-state"><Compass size={40}/><h1>Վերադառնանք քո ճանապարհին։</h1><button className="button primary" onClick={() => go('learn')}>Ուսուցման ուղի <ArrowRight size={17}/></button></div>}</Suspense>
       <footer className="page-footer"><a href="#learn">♠ Բլոտի դպրոց</a><span>Սովորիր քո տեմպով։ Խաղա քո ոճով։</span><a href="#rules">Ուսուցողական բազար բլոտ v1 <ArrowUpRight size={12}/></a></footer>
       </main>
     </div>
@@ -64,20 +69,22 @@ export default function App() {
   </div>;
 }
 function Home({ progress, navigate }: { progress: Progress; navigate: (path: string) => void }) {
+  const [courseView, setCourseView] = useState<'map' | 'cards'>('map');
   const completed = LESSONS.filter(l => progress.lessons[l.id]?.completed).length;
   const nextLesson = LESSONS.find(l => !progress.lessons[l.id]?.completed) ?? LESSONS[0];
   const nextChapter = CHAPTERS.find(c => c.lessons.some(l => l.id === nextLesson.id))!;
   return <>
     <div className="welcome-line"><span><span className="welcome-spark">✦</span> ԲԱՐԻ ԳԱԼՈՒՍՏ ԲԼՈՏԻ ԴՊՐՈՑ</span><span className="muted tiny desktop-only">Սկսելու համար փորձ պետք չէ։ Միայն՝ հետաքրքրություն։</span></div>
-    <section className="hero"><div className="hero-ornament" aria-hidden="true"/><div className="hero-copy"><span className="hero-eyebrow"><span/> ՄԵԾ ԽԱՂԸ ՍԿՍՎՈՒՄ Է ՓՈՔՐ ՔԱՅԼԻՑ</span><h1>Սովորիր բլոտ։<br/><em>Խաղա վստահ։</em></h1><p>Առաջին խաղաթղթից մինչև մտածված հաղթանակ։<br className="desktop-only"/> Բացահայտիր բլոտը՝ պարզ դասերով ու իրական խաղով։</p><div className="hero-actions"><button className="button cream" onClick={() => navigate(`lesson/${nextLesson.id}`)}>{completed ? 'Շարունակել սովորելը' : 'Սկսել առաջին դասը'}<ArrowUpRight size={18}/></button><button className="hero-play" onClick={() => navigate('table')}><span><Play size={13} fill="currentColor"/></span> Փորձել խաղը</button></div><div className="hero-footnote"><ShieldCheck size={14}/> Առանց գրանցման <i/> Քո տեմպով <i/> Ամբողջությամբ հայերեն</div></div><div className="hero-visual"><TablePreview onPlay={() => navigate('table')}/></div></section>
+    <section className="hero"><div className="hero-ornament" aria-hidden="true"/><div className="hero-copy"><span className="hero-eyebrow"><span/> ՄԵԾ ԽԱՂԸ ՍԿՍՎՈՒՄ Է ՓՈՔՐ ՔԱՅԼԻՑ</span><h1>Սովորիր բլոտ։<br/><em>Խաղա վստահ։</em></h1><p>Առաջին խաղաթղթից մինչև մտածված հաղթանակ։<br className="desktop-only"/> Բացահայտիր բլոտը՝ պարզ դասերով ու իրական խաղով։</p><div className="hero-actions"><button className="button cream" onClick={() => navigate(`lesson/${nextLesson.id}`)}>{completed ? 'Շարունակել սովորելը' : 'Սկսել առաջին դասը'}<ArrowUpRight size={18}/></button><button className="hero-play" onClick={() => navigate('walkthrough')}><span><Play size={13} fill="currentColor"/></span> Խաղալ միասին</button></div><div className="hero-footnote"><ShieldCheck size={14}/> Առանց գրանցման <i/> Քո տեմպով <i/> Ամբողջությամբ հայերեն</div></div><div className="hero-visual"><TablePreview onPlay={() => navigate('table')}/></div></section>
     <div className="benefits-strip"><div><span className="benefit-icon"><BookOpen size={20}/></span><div><strong>24 ինտերակտիվ դաս</strong><span>Պարզից՝ բարդ, քայլ առ քայլ</span></div></div><div><span className="benefit-icon"><Users size={21}/></span><div><strong>Քո առաջին խաղընկերը</strong><span>Սովորիր ու փորձիր համակարգչի հետ</span></div></div><div><span className="benefit-icon"><Lightbulb size={21}/></span><div><strong>Ամեն քայլի բացատրությունը</strong><span>Հասկացիր՝ ինչու, հետո՝ ինչպես</span></div></div></div>
-    <div className="dashboard-body"><section className="course-section"><div className="section-heading"><div><span className="eyebrow">ՔԱՅԼ ԱՌ ՔԱՅԼ ԴԵՊԻ ԼԱՎ ԽԱՂ</span><h2>Քո ուսուցման ճանապարհը</h2></div><span className="muted small">6 փուլ · 24 դաս</span></div><div className="chapter-grid">{CHAPTERS.map((chapter, i) => {
+    <section className="tutorial-entry" aria-labelledby="tutorial-entry-title"><div className="tutorial-entry-heading"><span className="eyebrow">ԼՐԻՎ ՍԿՍՆԱԿ ԵՍ. ՍԿՍԻՐ ԱՅՍՏԵՂԻՑ</span><h2 id="tutorial-entry-title">Նախ՝ տեսնենք։ Հետո՝ միասին խաղանք։</h2><p>Պետք չէ բոլոր կանոնները միանգամից հիշել։ Նախ ճանաչիր սեղանը, հետո փորձիր մեկ ամբողջ բաժանում՝ բացատրություններով։</p></div><div className="tutorial-entry-options"><button className="tutorial-start-card" onClick={() => navigate('guide')}><span className="tutorial-entry-number">01</span><div><span className="eyebrow">ՏԵՍ ԵՎ ՀԱՍԿԱՑԻՐ</span><h3>Խաղը՝ պատկերներով</h3><p>Ով ում հետ է խաղում, որ թուղթն է ուժեղ և ինչպես ընտրել օրինական քայլը։</p><span className="tutorial-entry-action">Բացել տեսողական ուղեցույցը <ArrowUpRight size={17}/></span></div><MapIcon size={28}/></button><button className="tutorial-start-card" onClick={() => navigate('walkthrough')}><span className="tutorial-entry-number">02</span><div><span className="eyebrow">ՓՈՐՁԻՐ ՕԳՆՈՒԹՅԱՄԲ</span><h3>Առաջին բաժանումը՝ միասին</h3><p>Խոսքից մինչև հաշիվ. կանգ ենք առնում ամեն քայլի մոտ և հասկանում պատճառը։</p><span className="tutorial-entry-action">{progress.walkthrough ? progress.walkthrough.completed ? 'Նորից անցնել բաժանումը' : 'Շարունակել պահված բաժանումը' : 'Սկսել բացատրություններով խաղը'} <ArrowUpRight size={17}/></span></div><Play size={26}/></button></div></section>
+    <div className="dashboard-body"><section className="course-section"><div className="section-heading"><div><span className="eyebrow">ՔԱՅԼ ԱՌ ՔԱՅԼ ԴԵՊԻ ԼԱՎ ԽԱՂ</span><h2>Քո ուսուցման ճանապարհը</h2></div><span className="muted small">6 փուլ · 24 դաս</span></div><div className="course-view-switch" aria-label="Դասերի ցուցադրումը"><button aria-pressed={courseView === 'map'} className={courseView === 'map' ? 'active' : ''} onClick={() => setCourseView('map')}><MapIcon size={15}/> Քարտեզով</button><button aria-pressed={courseView === 'cards'} className={courseView === 'cards' ? 'active' : ''} onClick={() => setCourseView('cards')}><List size={15}/> Փուլերով</button></div>{courseView === 'map' ? <LearningMap progress={progress} navigate={navigate}/> : <div className="chapter-grid">{CHAPTERS.map((chapter, i) => {
       const Icon = CHAPTER_ICONS[i];
       const done = chapter.lessons.filter(l => progress.lessons[l.id]?.completed).length;
       const next = chapter.lessons.find(l => !progress.lessons[l.id]?.completed) ?? chapter.lessons[0];
       const isCurrent = chapter.id === nextChapter.id;
       return <article className={`chapter-card ${isCurrent ? 'current' : ''}`} key={chapter.id}><div className={`chapter-art art-${i}`}><span className="chapter-index">ՓՈՒԼ 0{i + 1}</span><span className="chapter-level">{i < 2 ? 'Սկսնակ' : i < 4 ? 'Միջին' : 'Առաջադեմ'}</span><ChapterArt index={i}/></div><div className="chapter-card-body"><div className="chapter-title"><span className="chapter-icon"><Icon size={18}/></span><h3>{chapter.title}</h3>{done === chapter.lessons.length && <CheckCircle2 size={18} className="green-text"/>}</div><p>{chapter.description}</p><div className="chapter-meta"><span><BookOpen size={13}/> {chapter.lessons.length} դաս</span><span><Clock3 size={13}/> {chapter.lessons.reduce((sum, l) => sum + l.duration, 0)} րոպե</span></div>{done > 0 && <div className="progress-track small-track"><span style={{ width: `${done / 4 * 100}%` }}/></div>}<button className={`chapter-cta ${isCurrent ? 'current' : ''}`} onClick={() => navigate(`lesson/${next.id}`)}><span>{done === 4 ? 'Կրկնել փուլը' : done ? 'Շարունակել' : 'Սկսել փուլը'}</span><ArrowRight size={17}/></button></div></article>;
-    })}</div></section>
+    })}</div>}</section>
     <aside className="learning-sidebar"><div className="next-step-card"><span className="mini-icon"><Flag size={20}/></span><span className="eyebrow">ՔՈ ՀԱՋՈՐԴ ՔԱՅԼԸ</span><h3>{nextLesson.title}</h3><p>{nextLesson.objective}</p><div className="next-step-meta"><span><Clock3 size={13}/>{nextLesson.duration} րոպե</span><span>Դաս {LESSONS.indexOf(nextLesson) + 1}</span></div><button className="button primary full-width" onClick={() => navigate(`lesson/${nextLesson.id}`)}>{completed ? 'Շարունակել' : 'Սկսենք այստեղից'}<ArrowRight size={16}/></button></div>
       <div className="how-card"><span className="eyebrow">ՍՈՎՈՐԵԼՈՒ ԼԱՎ ՁԵՎԸ</span><h3>Կարդա։ Փորձիր։ Խաղա։</h3>{[{ icon: BookOpen, title: 'Հասկացիր հիմքը', text: 'Կարճ դասեր՝ հասկանալի օրինակներով։' }, { icon: Target, title: 'Գտիր ճիշտ քայլը', text: 'Փորձիր, սխալվիր ու հասկացիր պատճառը։' }, { icon: Trophy, title: 'Նստիր խաղասեղանի մոտ', text: 'Կիրառիր սովորածդ իրական բաժանումներում։' }].map(({ icon: Icon, title, text }, i) => <div className="how-step" key={title}><span><Icon size={16}/></span><div><strong>{title}</strong><p>{text}</p></div>{i < 2 && <i/>}</div>)}</div>
       <div className="tip-card"><div><Sparkles size={18}/><span>ՓՈՔՐԻԿ ՀՈՒՇՈՒՄ</span></div><p>Բլոտում ամենաուժեղ թուղթը միշտ տուզը չէ։ Երբեմն վալետն ամեն ինչ փոխում է։</p><button className="text-button" onClick={() => navigate('rules')}>Իմանալ՝ ինչու <ArrowUpRight size={15}/></button></div>

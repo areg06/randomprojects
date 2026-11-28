@@ -23,6 +23,14 @@ npm run test:e2e   # Real-browser learning, practice and mobile checks
 
 Browser tests use an installed Google Chrome when available, otherwise Playwright Chromium. If neither is installed, run `npx playwright install chromium` first. The test server is started automatically; an existing server on port 5173 is reused locally.
 
+## Start with the visual tutorials
+
+Open the [visual guide](https://areg06.github.io/randomprojects/blot/#guide) to explore the seating map, card strength and points, trick replays, legal-move decision paths, and the complete deal cycle. Then try the [guided first hand](https://areg06.github.io/randomprojects/blot/#walkthrough): every bid, card and collection waits for your action and explains what changed.
+
+The home screen's learning map links all 24 lessons and marks your next step. Lessons include clickable vocabulary, common confusions and focused interactive diagrams. Exercises offer two levels of hints and rule-specific feedback.
+
+The guided hand resumes at its saved action and is included in progress backups. It is separate from the ordinary practice match; completing it does not claim a match win or automatically pass lessons. Existing version-one saves and backups remain compatible.
+
 ## Included
 
 - 24 fully authored Armenian lessons in six chapters, 48 exercises and 72 checkpoint questions.

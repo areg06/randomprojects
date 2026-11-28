@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, BookOpen, Check, ChevronDown, ChevronUp, Flag, History, Lightbulb, Pause, Play as PlayIcon, Plus, RotateCcw, ShieldCheck, Sparkles, Trophy, Users, X } from 'lucide-react';
 import { applyAction, createGame, getDeclarations, getObservation, legalCards, sortHand, trickWinner } from '../game/engine';
 import { chooseBotAction, estimateBid, recommendCard } from '../game/ai';
+import { explainCardMove } from '../game/explain';
 import { SEAT_NAMES, SUIT_NAMES, SUIT_SYMBOLS, SUITS, teamOf } from '../game/types';
 import type { Card, GameAction, GameState, Seat, Trump } from '../game/types';
 import { clearGame, readGame, saveGame } from '../store';
@@ -63,7 +64,7 @@ export function PracticePage({ progress, update, navigate }: { progress: Progres
   }, [game.phase, game.seed, game.handNo, game.scores, game.matchId, game.advancedOnly, difficulty, update]);
   function selectCard(card: Card) {
     if (!myTurn || game.phase !== 'play') return;
-    if (!legal.some(c => c.id === card.id)) { setError('Այս թուղթը հիմա խաղալ չի կարելի։ Պետք է հետևել բացված մաստին, իսկ կոզրի դեպքում՝ բարձրացնել, եթե կարող ես։ Եթե մաստից չունես և ընկերդ չի տանում, պետք է չախես։'); return; }
+    if (!legal.some(c => c.id === card.id)) { setError(explainCardMove(hand, game.trick, game.contract!.trump, 0, card).reason); return; }
     setSelected(card.id); setError(''); setBlot(difficulty === 'beginner' && game.contract?.trump === card.suit && ['K', 'Q'].includes(card.rank));
   }
   function reset() { clearGame(); setGame(freshGame()); setReview(false); setConfirmNew(false); setPaused(false); setSelected(null); setHint(false); setError(''); setBlot(false); setBid(8); setKaput(false); }
@@ -72,6 +73,7 @@ export function PracticePage({ progress, update, navigate }: { progress: Progres
   const trickSeat = game.trick.length && game.contract ? trickWinner(game.trick, game.contract.trump) : null;
   return <div className="practice-page"><div className="sr-only" role="status" aria-live="polite">{done ? 'Բաժանումն ավարտված է։ Արդյունքները՝ ներքևում։' : myTurn ? 'Քո հերթն է։' : `${SEAT_NAMES[game.turn]}ի հերթն է։`}</div>
     <div className="page-heading"><div><span className="eyebrow">ՍՈՎՈՐԱԾԴ ՓՈՐՁԻՐ ԽԱՂՈՎ</span><h1>Քո տեղը սեղանի մոտ է։</h1><p>Անին քո խաղընկերն է։ Միասին խաղացեք Արամի և Դավիթի դեմ։</p></div><button className="button secondary" onClick={() => setConfirmNew(true)}><RotateCcw size={16}/> Նոր խաղ</button></div>
+    {difficulty === 'beginner' && !progress.walkthrough?.completed && <div className="table-tutorial-callout"><Lightbulb size={21}/><div><strong>Առաջին խա՞ղդ է։ Սկսենք առանց շտապելու։</strong><p>Ուղեկցվող բաժանումը բացատրում է ամեն քայլը և պահում է սովորական խաղդ։</p></div><button className="button secondary" onClick={() => navigate('walkthrough')}>Խաղալ բացատրություններով <ArrowRight size={16}/></button></div>}
     <div className="practice-toolbar"><div className="segmented" aria-label="Խաղի բարդությունը">{(['beginner', 'intermediate', 'advanced'] as const).map(d => <button key={d} className={difficulty === d ? 'active' : ''} onClick={() => update(p => ({ ...p, settings: { ...p.settings, difficulty: d } }))}>{DIFFICULTY[d]}</button>)}</div><div className="practice-controls"><span className="tiny muted">Մինչև {game.target} միավոր</span><button className="icon-button" aria-label={paused ? 'Շարունակել խաղը' : 'Դադարեցնել խաղը'} onClick={() => setPaused(v => !v)}>{paused ? <PlayIcon size={17}/> : <Pause size={17}/>}</button><button className="icon-button" aria-label="Խաղի կանոնները" onClick={() => navigate('rules')}><BookOpen size={18}/></button></div></div>
     {storageFailed && <div className="notice warning">Բրաուզերը չի պահպանում խաղը։ Այս էջը բաց պահելու ընթացքում կարող ես շարունակել։</div>}
     <div className="practice-layout"><div className="game-main"><div className="scoreboard"><div><span className="team-dot ours"/><span>Դու և Անի</span><strong>{game.scores[0]}</strong></div><span className="score-divider">ԲԱԺԱՆՈՒՄ {game.handNo}</span><div><strong>{game.scores[1]}</strong><span>Արամ և Դավիթ</span><span className="team-dot theirs"/></div></div>

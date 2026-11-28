@@ -88,3 +88,30 @@ describe('saved match validation', () => {
     const wrongDuplicate = structuredClone(state); wrongDuplicate.trick.reverse(); expect(parseGame(wrongDuplicate)).toBeNull();
   });
 });
+
+describe('tutorial progress compatibility', () => {
+  it('preserves existing version-one progress without inventing a tutorial entry', () => {
+    const prior = emptyProgress();
+    prior.lessons.l01 = { completed: true, checkpoint: 3, firstScore: 2, exercises: ['l01-practice-1', 'l01-practice-2'] };
+    expect(parseProgress(JSON.parse(JSON.stringify(prior)))).toEqual(prior);
+    expect(parseProgress(prior)).not.toHaveProperty('walkthrough');
+  });
+  it('round-trips the tutorial independently of the current practice match', () => {
+    const practice = createGame(1234, 101);
+    const game = throughPlay(18);
+    const progress = { ...emptyProgress(), walkthrough: { version: 1, game, completed: false } };
+    const restored = parseProgress(JSON.parse(JSON.stringify(progress)));
+    expect(restored.walkthrough?.game).toEqual(parseGame(game));
+    expect(restored.matches).toBe(0);
+    expect(practice).toEqual(createGame(1234, 101));
+  });
+  it('drops corrupt tutorial data while retaining completed lessons', () => {
+    const prior = emptyProgress();
+    prior.lessons.l01 = { completed: true, checkpoint: 3, firstScore: 3, exercises: ['a', 'b'] };
+    for (const walkthrough of [null, { version: 2, game: createGame(1), completed: false }, { version: 1, game: createGame(1), completed: true }, { version: 1, game: { phase: 'play' }, completed: false }]) {
+      const restored = parseProgress({ ...prior, walkthrough });
+      expect(restored.lessons).toEqual(prior.lessons);
+      expect(restored.walkthrough).toBeUndefined();
+    }
+  });
+});

@@ -5,6 +5,7 @@ import type { Card, Contract, Declaration, Difficulty, GameState, Play, Seat } f
 export interface Attempt { correct: boolean; assisted: boolean; skill: string; at: number }
 export interface Progress {
   version: 1;
+  walkthrough?: { version: 1; game: GameState; completed: boolean };
   lessons: Record<string, { completed: boolean; checkpoint: number; firstScore: number; exercises: string[] }>;
   puzzles: Record<string, { solved: boolean; assisted: boolean }>;
   attempts: Attempt[];
@@ -50,6 +51,10 @@ export function parseProgress(value: unknown): Progress {
       base.settings.difficulty = ['beginner', 'intermediate', 'advanced'].includes(value.settings.difficulty as string) ? value.settings.difficulty as Difficulty : 'beginner';
       base.settings.target = value.settings.target === 101 ? 101 : 301;
       base.settings.reducedMotion = value.settings.reducedMotion === true;
+    }
+    if (record(value.walkthrough) && value.walkthrough.version === 1 && boolean(value.walkthrough.completed)) {
+      const game = parseGame(value.walkthrough.game);
+      if (game && (!value.walkthrough.completed || game.phase === 'handEnd' || game.phase === 'matchEnd')) base.walkthrough = { version: 1, game, completed: value.walkthrough.completed };
     }
     return base;
   } catch { return emptyProgress(); }
