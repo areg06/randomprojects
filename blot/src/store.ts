@@ -6,6 +6,7 @@ export interface Attempt { correct: boolean; assisted: boolean; skill: string; a
 export interface Progress {
   version: 1;
   walkthrough?: { version: 1; game: GameState; completed: boolean };
+  video?: { version: 1; time: number; completed: boolean };
   lessons: Record<string, { completed: boolean; checkpoint: number; firstScore: number; exercises: string[] }>;
   puzzles: Record<string, { solved: boolean; assisted: boolean }>;
   attempts: Attempt[];
@@ -56,6 +57,7 @@ export function parseProgress(value: unknown): Progress {
       const game = parseGame(value.walkthrough.game);
       if (game && (!value.walkthrough.completed || game.phase === 'handEnd' || game.phase === 'matchEnd')) base.walkthrough = { version: 1, game, completed: value.walkthrough.completed };
     }
+    if (record(value.video) && value.video.version === 1 && typeof value.video.time === 'number' && Number.isFinite(value.video.time) && value.video.time >= 0 && value.video.time <= 86400 && boolean(value.video.completed)) base.video = { version: 1, time: value.video.time, completed: value.video.completed };
     return base;
   } catch { return emptyProgress(); }
 }

@@ -96,3 +96,16 @@ describe('tutorial backup compatibility', () => {
     expect(() => parseBackup({ ...backup, progress: { ...backup.progress, walkthrough: { version: 1, game: null, completed: true } } })).toThrow();
   });
 });
+
+describe('video progress backups', () => {
+  it('includes the video position while retaining the current practice match', () => {
+    const progress = learnedProgress(); progress.video = { version: 1, time: 83.25, completed: false };
+    const backup = parseBackup(JSON.parse(JSON.stringify(createBackup(progress, createGame(42), at))));
+    expect(backup.progress.video).toEqual(progress.video);
+    expect(backup.game?.seed).toBe(42); expect(backup.progress.lessons.l01.completed).toBe(true);
+  });
+  it('rejects invalid video state before importing the rest of the progress', () => {
+    const backup = createBackup(learnedProgress(), null, at);
+    expect(() => parseBackup({ ...backup, progress: { ...backup.progress, video: { version: 1, time: -9, completed: false } } })).toThrow();
+  });
+});

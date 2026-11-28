@@ -23,6 +23,12 @@ npm run test:e2e   # Real-browser learning, practice and mobile checks
 
 Browser tests use an installed Google Chrome when available, otherwise Playwright Chromium. If neither is installed, run `npx playwright install chromium` first. The test server is started automatically; an existing server on port 5173 is reused locally.
 
+## Watch with Armenian narration
+
+The [9-minute video guide](https://areg06.github.io/randomprojects/blot/#video) explains the rules and learning tools with Armenian synthetic narration, illustrated examples, 16 chapters, captions, and a transcript. The video player saves your position with the rest of your progress, including in export/import backups. You can also [download the MP4](https://areg06.github.io/randomprojects/blot/video/blot-guide.mp4).
+
+Video production sources and credits are documented in [video/README.md](video/README.md).
+
 ## Start with the visual tutorials
 
 Open the [visual guide](https://areg06.github.io/randomprojects/blot/#guide) to explore the seating map, card strength and points, trick replays, legal-move decision paths, and the complete deal cycle. Then try the [guided first hand](https://areg06.github.io/randomprojects/blot/#walkthrough): every bid, card and collection waits for your action and explains what changed.

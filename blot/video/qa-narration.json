@@ -1,0 +1,372 @@
+{
+  "method": "Automated WAV inspection and local Whisper-small ASR spot checks; not a human listening review.",
+  "duration": 542.9562811791383,
+  "scene_count": 16,
+  "caption_count": 139,
+  "audio_chunk_count": 139,
+  "scenes": [
+    {
+      "id": "intro",
+      "start": 0.0,
+      "end": 33.2422,
+      "duration": 33.2422,
+      "captions": 7,
+      "audio_files": 7,
+      "audio_nonzero": true,
+      "captions_valid": true
+    },
+    {
+      "id": "table",
+      "start": 33.2422,
+      "end": 70.3251,
+      "duration": 37.0829,
+      "captions": 11,
+      "audio_files": 11,
+      "audio_nonzero": true,
+      "captions_valid": true
+    },
+    {
+      "id": "deck",
+      "start": 70.3251,
+      "end": 101.4171,
+      "duration": 31.0921,
+      "captions": 8,
+      "audio_files": 8,
+      "audio_nonzero": true,
+      "captions_valid": true
+    },
+    {
+      "id": "trick",
+      "start": 101.4171,
+      "end": 133.1594,
+      "duration": 31.7422,
+      "captions": 8,
+      "audio_files": 8,
+      "audio_nonzero": true,
+      "captions_valid": true
+    },
+    {
+      "id": "points",
+      "start": 133.1594,
+      "end": 166.8869,
+      "duration": 33.7275,
+      "captions": 8,
+      "audio_files": 8,
+      "audio_nonzero": true,
+      "captions_valid": true
+    },
+    {
+      "id": "trump",
+      "start": 166.8869,
+      "end": 199.8133,
+      "duration": 32.9264,
+      "captions": 8,
+      "audio_files": 8,
+      "audio_nonzero": true,
+      "captions_valid": true
+    },
+    {
+      "id": "follow",
+      "start": 199.8133,
+      "end": 231.4588,
+      "duration": 31.6454,
+      "captions": 7,
+      "audio_files": 7,
+      "audio_nonzero": true,
+      "captions_valid": true
+    },
+    {
+      "id": "cut",
+      "start": 231.4588,
+      "end": 265.972,
+      "duration": 34.5132,
+      "captions": 10,
+      "audio_files": 10,
+      "audio_nonzero": true,
+      "captions_valid": true
+    },
+    {
+      "id": "auction",
+      "start": 265.972,
+      "end": 299.4596,
+      "duration": 33.4876,
+      "captions": 9,
+      "audio_files": 9,
+      "audio_nonzero": true,
+      "captions_valid": true
+    },
+    {
+      "id": "declarations",
+      "start": 299.4596,
+      "end": 334.65,
+      "duration": 35.1904,
+      "captions": 8,
+      "audio_files": 8,
+      "audio_nonzero": true,
+      "captions_valid": true
+    },
+    {
+      "id": "scoring",
+      "start": 334.65,
+      "end": 369.5038,
+      "duration": 34.8538,
+      "captions": 11,
+      "audio_files": 11,
+      "audio_nonzero": true,
+      "captions_valid": true
+    },
+    {
+      "id": "team",
+      "start": 369.5038,
+      "end": 402.821,
+      "duration": 33.3173,
+      "captions": 7,
+      "audio_files": 7,
+      "audio_nonzero": true,
+      "captions_valid": true
+    },
+    {
+      "id": "counting",
+      "start": 402.821,
+      "end": 436.7305,
+      "duration": 33.9095,
+      "captions": 10,
+      "audio_files": 10,
+      "audio_nonzero": true,
+      "captions_valid": true
+    },
+    {
+      "id": "endgame",
+      "start": 436.7305,
+      "end": 468.8675,
+      "duration": 32.137,
+      "captions": 8,
+      "audio_files": 8,
+      "audio_nonzero": true,
+      "captions_valid": true
+    },
+    {
+      "id": "app",
+      "start": 468.8675,
+      "end": 506.7166,
+      "duration": 37.8491,
+      "captions": 8,
+      "audio_files": 8,
+      "audio_nonzero": true,
+      "captions_valid": true
+    },
+    {
+      "id": "outro",
+      "start": 506.7166,
+      "end": 542.9563,
+      "duration": 36.2397,
+      "captions": 11,
+      "audio_files": 11,
+      "audio_nonzero": true,
+      "captions_valid": true
+    }
+  ],
+  "problems": [],
+  "master_audio": {
+    "rate": 22050,
+    "channels": 1,
+    "sample_width": 2,
+    "frames": 11972186,
+    "duration": 542.9562811791383,
+    "rms": 3345.938913362914,
+    "peak": 27524.0,
+    "clipped_fraction": 0.0
+  },
+  "asr_checks": [
+    {
+      "scene": "intro",
+      "sample_start": 0.0,
+      "sample_duration": 25.1424,
+      "language_top5": [
+        [
+          "hy",
+          0.9729368686676025
+        ],
+        [
+          "mn",
+          0.011009258218109608
+        ],
+        [
+          "ka",
+          0.007892236113548279
+        ],
+        [
+          "sq",
+          0.0011602432932704687
+        ],
+        [
+          "fa",
+          0.0007736334810033441
+        ]
+      ],
+      "transcript": " բարի գալուստ բլոտի դպրությ, ետե դեր երպեղ բլոտ չես խահածել սկզեն կամ են աբարս բատկերից. չորսոգի սեղանի շուրջին, Նեանք հերտով տուղտ հնդ դտնում, պործում են միավորներ շահել եվոկնելիրենս խաղնգերոջը. այս դես այնիդում գտես նես, ովում հետեխահում որ տուխդ նեոջեղ, ինչու եր պեմընատրություն նազատ չէ, եր ինչպես աստած ում հաշիվը.",
+      "expected_script": "Բարի գալուստ Բլոտի դպրոց։ Եթե դեռ երբեք բլոտ չես խաղացել, սկսենք ամենապարզ պատկերից։ Չորս հոգի սեղանի շուրջ են։ Նրանք հերթով թուղթ են դնում, փորձում են միավորներ շահել և օգնել իրենց խաղընկերոջը։ Այս տեսանյութում կտեսնես՝ ով ում հետ է խաղում, որ թուղթն է ուժեղ, ինչու երբեմն ընտրությունն ազատ չէ, և ինչպես է ստացվում հաշիվը։ Պետք չէ ամեն ինչ միանգամից անգիր անել։ Դիտիր պատկերը, լսիր պատճառը, հետո փորձիր նույնը կայքում։",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 7.0,
+          "avg_logprob": -0.38653483072916667,
+          "no_speech_prob": 0.04089609161019325
+        },
+        {
+          "start": 7.0,
+          "end": 15.0,
+          "avg_logprob": -0.39367533365885415,
+          "no_speech_prob": 0.017027273774147034
+        },
+        {
+          "start": 15.0,
+          "end": 25.0,
+          "avg_logprob": -0.3898901674482558,
+          "no_speech_prob": 0.009071416221559048
+        }
+      ]
+    },
+    {
+      "scene": "scoring",
+      "sample_start": 334.65,
+      "sample_duration": 34.8538,
+      "language_top5": [
+        [
+          "hy",
+          0.9734407067298889
+        ],
+        [
+          "mn",
+          0.021660523489117622
+        ],
+        [
+          "ka",
+          0.0013322934973984957
+        ],
+        [
+          "bo",
+          0.0005799459177069366
+        ],
+        [
+          "ps",
+          0.0005194919649511576
+        ]
+      ],
+      "transcript": " դեսնենք կոնքետ որինակ արանց խան շի, ձերխոսք է դասը սիրտը. ԿհՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈՈ",
+      "expected_script": "Տեսնենք կոնկրետ օրինակ՝ առանց քուանշի։ Ձեր խոսքը տասը սիրտ է։ Թղթերով հավաքել եք հարյուր տասներկու միավոր՝ վերջին վերցվածքի հավելումն արդեն ներառված։ Հաշվվող թերզն էլ քսան է։ Գումարը հարյուր երեսուներկու է. հարյուրի խոստումը կատարված է։ Մրցակիցների հիսուն թղթային միավորը դառնում է հինգ խաղային միավոր։ Սովորական տասնվեցից ձեզ մնում է տասնմեկը։ Ավելացնում ենք խոսքի տասը և թերզի երկուսը։ Գրանցվում է քսաներեքը՝ հինգի դիմաց։ Հարյուր երեսուներկուսը անմիջապես ընդհանուր հաշվին չենք ավելացնում։",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.0,
+          "avg_logprob": -0.3381333753797743,
+          "no_speech_prob": 0.0563870407640934
+        },
+        {
+          "start": 5.0,
+          "end": 34.85,
+          "avg_logprob": -0.09984948052300348,
+          "no_speech_prob": 0.022535765543580055
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 26.595791583997197,
+  "limitations": "ASR is imperfect for Armenian, especially card-game terms and spoken numerals. Language identification and coherent content support intelligibility, but cannot prove natural prosody or native-human voice quality.",
+  "clause_checks": [
+    {
+      "scene": "scoring",
+      "captions": [
+        2,
+        2
+      ],
+      "start": 339.9331,
+      "end": 345.4594,
+      "expected": "Թղթերով հավաքել եք հարյուր տասներկու միավոր՝ վերջին վերցվածքի հավելումն արդեն ներառված։",
+      "transcript": " դախտերով հավակել է կարիոր դասներգում միավոր վերջին վերցվացկի հավելում նարդեններ արվաց.",
+      "avg_logprobs": [
+        -0.32421976977055617
+      ]
+    },
+    {
+      "scene": "scoring",
+      "captions": [
+        3,
+        5
+      ],
+      "start": 345.5794,
+      "end": 351.8218,
+      "expected": "Հաշվվող թերզն էլ քսան է։ Գումարը հարյուր երեսուներկու է. հարյուրի խոստումը կատարված է։",
+      "transcript": " Հաշվոխտ հեզնել քսան է, քումար հայուր երյսուներ քույը, հայուրի հոստումը քատարվածը.",
+      "avg_logprobs": [
+        -0.37877285237215
+      ]
+    },
+    {
+      "scene": "scoring",
+      "captions": [
+        8,
+        10
+      ],
+      "start": 359.0317,
+      "end": 368.7338,
+      "expected": "Ավելացնում ենք խոսքի տասը և թերզի երկուսը։ Գրանցվում է քսաներեքը՝ հինգի դիմաց։ Հարյուր երեսուներկուսը անմիջապես ընդհանուր հաշվին չենք ավելացնում։",
+      "transcript": " ավելասնում ենք հոսքի դասը եվ տրզի երկուսը, կրանցվում է կզաներեկը հինգի դիմաց. Հարյուր երեսն երկուզան միչ հապեսն տանուր հաշվին չենք ավելասնում.",
+      "avg_logprobs": [
+        -0.3271858124505906,
+        -0.3271858124505906
+      ]
+    },
+    {
+      "scene": "cut",
+      "captions": [
+        3,
+        6
+      ],
+      "start": 241.5175,
+      "end": 255.496,
+      "expected": "Եթե մրցակիցն է տանում և կոզիր ունես, պետք է կոզիր տաս։ Սեղանին արդեն կոզիր կա՞. հնարավորության դեպքում ավելի բարձրն ընտրիր։ Մեր դպրոցի տարբերակում ցածր կոզիրն էլ է պարտադիր, երբ բարձր չունես։",
+      "transcript": " Իտ ետ եմրցայքից նտանում եվ կոզիրունես, պետկե կոզիր տաս, սեղանի նարդեն կոզիրշկը. Բանավրության դեպկում ավելի բարծր նդրիչ, մեր դպրոծիտար պեռակում ծացր կոզիրնել պարդադիր երտ բարծր չունես.",
+      "avg_logprobs": [
+        -0.3872616238064236,
+        -0.3786041953346946
+      ]
+    }
+  ],
+  "chunk_boundaries": {
+    "minimum_duration": 0.9287981859410431,
+    "minimum_leading_quiet": 0.009659863945578231,
+    "minimum_trailing_quiet": 0.07609977324263038,
+    "tails_under_30ms": []
+  },
+  "result": "pass_structural_and_automated_spot_checks",
+  "confidence": "High for structure, non-silence, sample boundaries and Armenian-language identity. Moderate for intelligibility from automated ASR only; native-human listening/prosody was not evaluated.",
+  "findings": [
+    "All 16 scenes have nonempty captions and matching nonzero WAV chunks; 139 captions and 139 audio files total.",
+    "All caption intervals are positive, ordered and inside their scenes. The master duration matches the timeline.",
+    "Unforced Whisper-small language detection identifies Armenian with probability 0.97294 on the intro and 0.97344 on the scoring sample.",
+    "Intro ASR preserves the welcome and instructional sequence despite substantial orthographic errors.",
+    "Short scoring-clause ASR preserves the 112-point capture sentence, eligible twenty-point bonus, 132 threshold total, final twenty-three-to-five result, and the warning that raw 132 is not added directly to match score.",
+    "Legal-move ASR preserves the opponent-winning/has-trump requirement, overtrump-if-possible rule, and mandatory lower-trump rule when no higher trump is available.",
+    "Master PCM has zero clipped samples. Every generated chunk has at least 76 milliseconds of quiet tail; no boundary evidence of cut-off words was found."
+  ],
+  "asr_warnings": [
+    "The full 35-second scoring transcription produced a repeated-character decoder hallucination after its first two sentences. Independent shorter-clause decodes were coherent and resolved the content check; no audio defect was inferred from the failed long decode.",
+    "ASR text is not suitable as published subtitles. Use the authored synchronized captions."
+  ],
+  "script_rules_review": {
+    "profile": "Ուսուցողական բազար բլոտ v1",
+    "source": "../RULES.md",
+    "checked": [
+      "Four players/two partnerships and clockwise order",
+      "32-card deck and eight cards each",
+      "Trump and ordinary rankings; Boy ace worth19",
+      "Follow suit, overtrump, partner exemption, mandatory undertrump",
+      "Bid starts8 and strict raises; four consecutive passes; pass reentry",
+      "Declaration timing and Blot-Reblot independent scoring",
+      "Example bid10 hearts, raw112+bonus20>=100; defenders50->5; bidder10+11+2=23",
+      "Team support, visible-information counting and cautious endgame planning",
+      "Course map, visual guide, guided first hand, browser saves and export/import"
+    ]
+  }
+}

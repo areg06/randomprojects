@@ -115,3 +115,19 @@ describe('tutorial progress compatibility', () => {
     }
   });
 });
+
+describe('saved video progress', () => {
+  it('keeps old version-one saves unchanged and saves valid video positions', () => {
+    expect(parseProgress(emptyProgress())).not.toHaveProperty('video');
+    const progress = { ...emptyProgress(), video: { version: 1, time: 123.5, completed: false } };
+    expect(parseProgress(JSON.parse(JSON.stringify(progress)))).toEqual(progress);
+    expect(parseProgress({ ...progress, video: { version: 1, time: 542.96, completed: true } }).video?.completed).toBe(true);
+  });
+  it('drops corrupt video records without losing lesson progress', () => {
+    const prior = emptyProgress(); prior.lessons.l01 = { completed: true, checkpoint: 3, firstScore: 3, exercises: ['a', 'b'] };
+    for (const video of [null, { version: 2, time: 1, completed: false }, { version: 1, time: -1, completed: false }, { version: 1, time: Infinity, completed: true }, { version: 1, time: 1, completed: 'true' }]) {
+      const restored = parseProgress({ ...prior, video });
+      expect(restored.video).toBeUndefined(); expect(restored.lessons).toEqual(prior.lessons);
+    }
+  });
+});
