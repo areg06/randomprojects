@@ -56,6 +56,7 @@ export default function App() {
     {mobileMenu && <button className="sidebar-backdrop" aria-label="Փակել մենյուն" onClick={() => setMobileMenu(false)}/>}
     <aside className={`sidebar ${mobileMenu ? 'is-open' : ''}`} inert={!mobileMenu && smallScreen ? true : undefined}>
       <a className="brand" href="#learn" onClick={() => setMobileMenu(false)}><span className="brand-mark">♠<i/></span><span><strong>ԲԼՈՏԻ ԴՊՐՈՑ</strong><small>Զրոյից մինչև վարպետ</small></span></a>
+      <a className="nav-link" href={window.location.pathname.startsWith('/school/') ? '/play/' : './play/'}><Users size={20}/><span>Բլոտի խաղասրահ</span><ArrowUpRight size={14}/></a>
       <span className="nav-caption">ՔՈ ԽԱՂԱՅԻՆ ՃԱՆԱՊԱՐՀԸ</span>
       <nav aria-label="Հիմնական մենյու">{NAV.map(({ path, label, icon: Icon }) => <a href={`#${path}`} key={path} className={`nav-link ${active === path ? 'active' : ''}`} aria-current={active === path ? 'page' : undefined} onClick={() => setMobileMenu(false)}><Icon size={20}/><span>{label}</span>{path === 'challenges' && <span className="nav-count">12</span>}</a>)}</nav>
       <div className="sidebar-progress"><div className="section-line"><span>Քո առաջընթացը</span><strong>{Math.round(completed / LESSONS.length * 100)}%</strong></div><div className="progress-track"><span style={{ width: `${completed / LESSONS.length * 100}%` }}/></div><span className="tiny muted">{completed} / {LESSONS.length} դաս ավարտված է</span></div>

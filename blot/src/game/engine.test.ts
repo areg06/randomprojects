@@ -112,6 +112,11 @@ describe('declarations and scoring', () => {
     expect(scoreHand(state).made).toBe(true); expect(scoreHand(state).awarded).toEqual([50, 0]);
     state.completedTricks.forEach(trick => trick.winner = 1);
     const ended = applyAction(state, { type: 'collect' }); expect(ended.winner).toBe(1); expect(ended.phase).toBe('matchEnd');
+    state.contract!.bid = 8; state.contract!.kaput = false;
+    state.announced[0] = true;
+    state.declarations[0] = getDeclarations([c('J', 'clubs'), c('J', 'spades'), c('J', 'diamonds'), c('J', 'hearts')], 'hearts');
+    expect(scoreHand(state).made).toBe(false);
+    expect(scoreHand(state).awarded).toEqual([0, 53]);
   });
   it('continues a simultaneous target tie; next hand retains scores', () => {
     const state = scoringFixture(); state.scores = [80, 96];

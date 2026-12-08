@@ -5,12 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc -b && vite build",
+    "play": "node play/blot-server.mjs",
+    "build:engine": "esbuild play/engine-adapter.mjs --bundle --format=esm --outfile=play/blot-engine.mjs",
+    "build": "npm run build:engine && tsc -b && vite build && node play/stage-client.mjs",
+    "test:play": "node --test play/engine-adapter.test.mjs play/blot-server.test.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check": "npm run build && npm test && npm run test:e2e"
+    "check": "npm run build && npm test && npm run test:play && npm run test:e2e"
   },
   "dependencies": {
     "@fontsource/noto-sans-armenian": "^5.2.5",
@@ -19,11 +22,12 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.49.1",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
-    "@playwright/test": "^1.49.1",
+    "esbuild": "0.25.12",
     "typescript": "~5.7.2",
     "vite": "^6.0.5",
     "vitest": "^3.0.0"

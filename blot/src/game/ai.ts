@@ -1,4 +1,5 @@
-import { cardPoints, cardStrength, createDeck, getDeclarations, legalCards, trickWinner } from './engine';
+import { cardPoints, cardStrength, createDeck, getDeclarations, legalCards, scoreHand, trickWinner } from './engine';
+import type { HandToScore } from './engine';
 import { nextSeat, SUITS, teamOf } from './types';
 import type { Card, Difficulty, GameAction, Observation, Play, Recommendation, Seat, Trump } from './types';
 
@@ -82,7 +83,9 @@ function sampleHands(observation: Observation, random: () => number): Card[][] |
   const hands: Card[][] = [[], [], [], []]; hands[observation.seat] = [...observation.hand];
   const fixed = new Set<string>();
   for (let seat = 0; seat < 4; seat++) if (seat !== observation.seat) {
-    for (const card of observation.publicDeclarations[seat].flatMap(declaration => declaration.cards)) {
+    const exposed = observation.publicDeclarations[seat].flatMap(declaration => declaration.cards);
+    if (observation.blotCalled?.[seat]) exposed.push(...createDeck().filter(card => card.suit === trump && ['K', 'Q'].includes(card.rank)));
+    for (const card of exposed) {
       if (!seen.has(card.id) && !own.has(card.id) && !fixed.has(card.id)) { hands[seat].push(card); fixed.add(card.id); }
     }
     if (hands[seat].length > observation.handCounts[seat]) return null;
@@ -103,18 +106,35 @@ function sampleHands(observation: Observation, random: () => number): Card[][] |
   matched.forEach((cardIndex, index) => { if (cardIndex !== undefined) hands[slots[index]].push(unknown[cardIndex]); });
   return hands;
 }
-function rollout(observation: Observation, initialHands: Card[][], candidate: Card): number {
+// Reconstruct a possible original deal using only sampled cards and public plays.
+// Future players in the simulations announce their available combinations.
+function projectedScoring(observation: Observation, sampled: Card[][]): Omit<HandToScore, 'completedTricks'> {
+  const trump = observation.contract!.trump;
+  const played = [...observation.completedTricks.flatMap(trick => trick.plays), ...observation.trick];
+  const originalHands = sampled.map((hand, seat) => [...hand, ...played.filter(play => play.seat === seat).map(play => play.card)]);
+  const announced = sampled.map((_, seat) => observation.announced[seat] ||
+    (seat !== observation.seat && !observation.completedTricks.length && !observation.trick.some(play => play.seat === seat)));
+  const declarations = originalHands.map((hand, seat) => {
+    if (!announced[seat]) return [];
+    return observation.publicDeclarations[seat].length ? observation.publicDeclarations[seat] : getDeclarations(hand, trump);
+  });
+  const blotCalled = sampled.map((hand, seat) => Boolean(observation.blotCalled?.[seat]) ||
+    hand.filter(card => card.suit === trump && ['K', 'Q'].includes(card.rank)).length === 2);
+  return { contract: observation.contract, dealer: observation.dealer, originalHands, announced, declarations, blotCalled };
+}
+
+function rollout(observation: Observation, initialHands: Card[][], candidate: Card, scoring: Omit<HandToScore, 'completedTricks'>): number {
   const trump = observation.contract!.trump;
   const hands = initialHands.map(hand => [...hand]);
   let trick = [...observation.trick];
   let turn = observation.seat;
-  const totals = [0, 0];
-  observation.completedTricks.forEach(completed => { totals[teamOf(completed.winner)] += completed.points; });
+  const completedTricks = [...observation.completedTricks];
   let first = true;
   while (hands.some(hand => hand.length) || trick.length) {
     if (trick.length === 4) {
       const winner = trickWinner(trick, trump);
-      totals[teamOf(winner)] += trick.reduce((sum, play) => sum + cardPoints(play.card, trump), 0) + (hands.every(hand => !hand.length) ? 10 : 0);
+      const points = trick.reduce((sum, play) => sum + cardPoints(play.card, trump), 0) + (completedTricks.length === 7 ? 10 : 0);
+      completedTricks.push({ plays: trick, points, winner });
       trick = []; turn = winner; continue;
     }
     if (!hands[turn].length) break;
@@ -123,10 +143,8 @@ function rollout(observation: Observation, initialHands: Card[][], candidate: Ca
     hands[turn] = hands[turn].filter(c => c.id !== card.id); trick.push({ seat: turn, card }); turn = nextSeat(turn);
   }
   const ownTeam = teamOf(observation.seat);
-  const biddingTeam = teamOf(observation.contract!.seat);
-  const made = totals[biddingTeam] >= observation.contract!.bid * 10;
-  const contractValue = (made ? biddingTeam : 1 - biddingTeam) === ownTeam ? 35 : -35;
-  return totals[ownTeam] - totals[1 - ownTeam] + contractValue;
+  const { awarded } = scoreHand({ ...scoring, completedTricks });
+  return 10 * (awarded[ownTeam] - awarded[1 - ownTeam]);
 }
 
 export function recommendCard(observation: Observation, difficulty: Difficulty = 'intermediate', seed = 1): Recommendation {
@@ -135,18 +153,34 @@ export function recommendCard(observation: Observation, difficulty: Difficulty =
   if (!legal.length) throw new Error('Առաջարկի համար անհրաժեշտ է խաղաթուղթ։');
   if (legal.length === 1) return { card: legal[0], reason: 'Կանոնով այս պահին միայն այս քարտն է թույլատրելի։', confidence: 'forced' };
   let card: Card;
+  let alternatives: Recommendation['alternatives'];
   if (difficulty === 'beginner') card = [...legal].sort((a, b) => cost(a, trump) - cost(b, trump) || a.id.localeCompare(b.id))[0];
   else if (difficulty !== 'advanced' || !observation.contract) card = policy(observation.hand, observation.trick, trump, observation.seat);
   else {
     const random = randomFor(seed);
     const scores = new Map(legal.map(candidate => [candidate.id, 0]));
+    const outcomes = new Map(legal.map(candidate => [candidate.id, [] as number[]]));
     let samples = 0;
     for (let i = 0; i < 32; i++) {
       const hands = sampleHands(observation, random); if (!hands) continue;
+      const scoring = projectedScoring(observation, hands);
       samples++;
-      legal.forEach(candidate => scores.set(candidate.id, scores.get(candidate.id)! + rollout(observation, hands, candidate)));
+      for (const candidate of legal) {
+        const result = rollout(observation, hands, candidate, scoring);
+        scores.set(candidate.id, scores.get(candidate.id)! + result);
+        outcomes.get(candidate.id)!.push(result);
+      }
     }
     card = samples ? [...legal].sort((a, b) => scores.get(b.id)! - scores.get(a.id)! || cost(a, trump) - cost(b, trump) || a.id.localeCompare(b.id))[0] : policy(observation.hand, observation.trick, trump, observation.seat);
+    if (samples > 1) {
+      const preferred = outcomes.get(card.id)!;
+      alternatives = legal.map(candidate => {
+        const paired = outcomes.get(candidate.id)!.map((value, index) => preferred[index] - value);
+        const loss = paired.reduce((sum, value) => sum + value, 0) / samples;
+        const variance = paired.reduce((sum, value) => sum + (value - loss) ** 2, 0) / (samples - 1);
+        return { cardId: candidate.id, loss, standardError: Math.sqrt(variance / samples) };
+      });
+    }
   }
   let reason = 'Պահպանիր արժեքավոր քարտերը և այս ձեռքին ծախսիր անհրաժեշտ նվազագույնը։';
   if (observation.trick.length) {
@@ -157,7 +191,7 @@ export function recommendCard(observation: Observation, difficulty: Difficulty =
     else reason = 'Այս ձեռքը հիմա չես հաղթում․ խնայիր ուժեղ քարտերդ հաջորդ ձեռքերի համար։';
   } else if (card.rank === 'A' && card.suit !== trump) reason = 'Ասով բացելը հնարավորություն է տալիս հավաքել այս մաստի միավորները՝ մինչև մրցակիցները չախեն։';
   if (difficulty === 'advanced') reason += ' Հաշվի են առնվել միայն տեսանելի խաղը, բացված համադրությունները և հնարավոր փակ բաշխումները։';
-  return { card, reason, confidence: 'suggested' };
+  return { card, reason, confidence: 'suggested', alternatives };
 }
 export function chooseBotAction(observation: Observation, difficulty: Difficulty = 'intermediate', seed = 1): GameAction {
   if (observation.turn !== observation.seat && !['trickEnd', 'handEnd'].includes(observation.phase)) throw new Error('Այս խաղացողի հերթը չէ։');

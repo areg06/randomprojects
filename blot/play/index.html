@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="hy">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#142e25" />
+    <meta
+      name="description"
+      content="Խաղա հայկական բազար բլոտ մենակ կամ ընկերներիդ հետ և վերլուծիր հայտերդ ու քայլերդ։"
+    />
+    <title>Խաղասրահ · Բլոտ ակումբ</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="./assets/table-hero.webp" as="image" />
+    <link rel="stylesheet" href="./app.css" />
+    <link rel="stylesheet" href="./blot-table.css" />
+    <link rel="stylesheet" href="./assets/blot-bid-popup.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Անցնել բովանդակությանը</a>
+    <div id="app" class="club-shell">
+      <aside class="club-side" id="club-side">
+        <button class="brand" data-go="home" aria-label="Բլոտ ակումբ․ գլխավոր էջ">
+          <img src="./favicon.svg" width="47" height="53" alt="" />
+          <span><b>Բլոտ</b><small>ԽԱՂԱՅԻՆ ԱԿՈՒՄԲ</small></span>
+        </button>
+        <nav aria-label="Հիմնական բաժիններ" id="side-nav"></nav>
+        <div class="side-bottom">
+          <div class="side-tip">
+            <div><i data-icon="bulb"></i><strong>Օրվա հուշում</strong></div>
+            <p id="tip"></p>
+            <span aria-hidden="true">♠</span>
+          </div>
+          <button class="side-link settings-side" data-click="settings">
+            <i data-icon="settings"></i>Կարգավորումներ
+          </button>
+        </div>
+      </aside>
+      <button class="side-shade" data-click="menu" aria-label="Փակել ցանկը"></button>
+      <div class="workspace">
+        <header class="club-header">
+          <div class="head-title">
+            <button
+              class="icon-button only-mobile"
+              data-click="menu"
+              aria-label="Բացել ցանկը"
+              aria-controls="club-side"
+              aria-expanded="false"
+            >
+              <i data-icon="menu"></i></button
+            ><span class="header-mark" aria-hidden="true">♧</span>
+            <h1 id="page-title">Խաղասրահ</h1>
+          </div>
+          <div class="head-actions">
+            <span class="language"><span class="arm-flag"></span>Հայերեն</span
+            ><span class="head-divider"></span
+            ><button class="sound-button icon-button" data-click="sound" aria-label="Միացնել ձայնը">
+              <i data-icon="muted"></i></button
+            ><button class="profile-button" data-click="settings" aria-label="Խաղացողի կարգավորումներ">
+              <i data-icon="user"></i>
+            </button>
+          </div>
+        </header>
+        <main id="main" tabindex="-1"></main>
+      </div>
+    </div>
+    <dialog id="modal" aria-labelledby="modal-title"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <noscript>Խաղալու համար միացրու JavaScript-ը։</noscript>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

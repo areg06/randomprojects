@@ -35,8 +35,12 @@ export interface Observation {
   seat: Seat; hand: Card[]; trick: Play[]; completedTricks: Trick[]; contract: Contract | null;
   turn: Seat; dealer: Seat; phase: GameState['phase']; auction: AuctionEntry[];
   handCounts: number[]; announced: boolean[]; publicDeclarations: Declaration[][]; scores: [number, number];
+  blotCalled?: boolean[];
 }
-export interface Recommendation { card: Card; reason: string; confidence: 'forced' | 'suggested' }
+export interface Recommendation {
+  card: Card; reason: string; confidence: 'forced' | 'suggested';
+  alternatives?: { cardId: string; loss: number; standardError: number }[];
+}
 export const SUIT_SYMBOLS: Record<Trump, string> = { clubs: '♣', diamonds: '♦', hearts: '♥', spades: '♠', nt: 'Բ' };
 export const SUIT_NAMES: Record<Trump, string> = { clubs: 'Խաչ', diamonds: 'Քյար', hearts: 'Սիրտ', spades: 'Ղառ', nt: 'Բոյ' };
 export const SEAT_NAMES = ['Դու', 'Արամ', 'Անի', 'Դավիթ'];

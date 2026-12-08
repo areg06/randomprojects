@@ -101,7 +101,8 @@ export function getDeclarations(hand: Card[], trump: Trump): Declaration[] {
   }
   return best(0).selected.map(index => candidates[index]).sort((a, b) => compareDeclarations(b, a));
 }
-export function scoreHand(state: GameState): RoundResult {
+export type HandToScore = Pick<GameState, 'contract' | 'completedTricks' | 'dealer' | 'announced' | 'declarations' | 'blotCalled' | 'originalHands'>;
+export function scoreHand(state: HandToScore): RoundResult {
   if (!state.contract || state.completedTricks.length !== 8) throw new Error('Հաշվարկի համար պետք է ավարտել բոլոր ութ ձեռքերը։');
   const contract = state.contract;
   const declaringTeam = teamOf(contract.seat);
@@ -127,7 +128,7 @@ export function scoreHand(state: GameState): RoundResult {
   });
   const kaput = tricks.includes(8); const reverseKaput = tricks[declaringTeam] === 0;
   const contractRaw = tricks[declaringTeam] === 8 ? 250 : rawPoints[declaringTeam];
-  const made = contractRaw + bonuses[declaringTeam] >= contract.bid * 10 && (!contract.kaput || tricks[declaringTeam] === 8);
+  const made = !reverseKaput && contractRaw + bonuses[declaringTeam] >= contract.bid * 10 && (!contract.kaput || tricks[declaringTeam] === 8);
   const multiplier = (contract.trump === 'nt' ? [2, 3, 5] : [1, 2, 4])[contract.doubling];
   const base = kaput ? 25 : 16;
   const capturedSai: [number, number] = [0, 0];
@@ -144,7 +145,7 @@ export function scoreHand(state: GameState): RoundResult {
   const explanations = [
     `Թղթերով՝ ${rawPoints[0]} : ${rawPoints[1]}։ Վերջին ձեռքի 10 միավորն ընդգրկված է։`,
     `Հաշվարկվող համադրություններ՝ ${bonuses[0]} : ${bonuses[1]}։`,
-    `${contractRaw} + ${bonuses[declaringTeam]} ${made ? '≥' : '< / կապուտի պայմանը չի կատարվել'} ${contract.bid * 10}․ պայմանը ${made ? 'կատարված է' : 'ձախողված է'}։`,
+    `Պայմանի համար՝ ${contractRaw} + ${bonuses[declaringTeam]} = ${contractRaw + bonuses[declaringTeam]} միավոր։ Պահանջվում էր ${contract.bid * 10}${contract.kaput ? ' և բոլոր ութ ձեռքերը' : ''}։ Պայմանը ${made ? 'կատարվեց' : 'չկատարվեց'}։`,
     `Պայմանի բազմապատկիչը՝ ×${multiplier}։ Գրանցվում է ${awarded[0]} : ${awarded[1]}։`,
   ];
   if (kaput) explanations.push('Բոլոր ութ ձեռքերը վերցնելու բազային հաշիվը 25 է՝ 16-ի փոխարեն։');
@@ -223,5 +224,5 @@ export function applyAction(state: GameState, action: GameAction): GameState {
 }
 export function getObservation(state: GameState, seat: Seat): Observation {
   const publicDeclarations = state.declarations.map((declarations, owner) => owner === seat || state.completedTricks.length >= 1 && state.announced[owner] ? declarations : []);
-  return structuredClone({ seat, hand: state.hands[seat], trick: state.trick, completedTricks: state.completedTricks, contract: state.contract, turn: state.turn, dealer: state.dealer, phase: state.phase, auction: state.auction, handCounts: state.hands.map(hand => hand.length), announced: state.announced, publicDeclarations, scores: state.scores });
+  return structuredClone({ seat, hand: state.hands[seat], trick: state.trick, completedTricks: state.completedTricks, contract: state.contract, turn: state.turn, dealer: state.dealer, phase: state.phase, auction: state.auction, handCounts: state.hands.map(hand => hand.length), announced: state.announced, publicDeclarations, scores: state.scores, blotCalled: state.blotCalled });
 }
